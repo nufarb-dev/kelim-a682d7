@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>ארגז הכלים הרגשי</title>
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="ארגז הכלים"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   html,body{margin:0;height:100%;background:#F7EDE2;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#4F6F67}
   .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
@@ -24,15 +25,15 @@
   <h1>ארגז הכלים הרגשי</h1>
   <p>כדי להיכנס צריך סיסמה</p>
   <input type="password" id="pw" autocomplete="current-password" autofocus>
-  <label><input type="checkbox" id="rem" checked> לזכור אותי במחשב הזה</label>
+  <label><input type="checkbox" id="rem" checked> לזכור אותי במכשיר הזה</label>
   <button id="b">כניסה</button>
   <div class="err" id="e"></div>
 </form></div>
 <script>
 const K='argaz_pw';
 async function openWith(pw){
-  const parts=await Promise.all(['data1.bin','data2.bin'].map(async u=>new Uint8Array(await (await fetch(u)).arrayBuffer())));
-  const buf=new Uint8Array(parts[0].length+parts[1].length); buf.set(parts[0]); buf.set(parts[1],parts[0].length);
+  const parts=await Promise.all(['data1.bin','data2.bin','data3.bin'].map(async u=>new Uint8Array(await (await fetch(u)).arrayBuffer())));
+  const buf=new Uint8Array(await new Blob(parts).arrayBuffer());
   const salt=buf.slice(0,16), iv=buf.slice(16,28), ct=buf.slice(28);
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
